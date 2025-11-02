@@ -1,0 +1,12 @@
+version: '3'
+services:
+  php:
+    image: oxnul/phpldapadmin:0.1
+    container_name: phpldapadmin
+    volumes:
+      - ./conf/apache/phpldapadmin.conf:/etc/httpd/conf.d/phpldapadmin.conf
+      - ./conf/phpldapadmin/:/etc/phpldapadmin/
+      - ./logs/:/var/log/httpd
+    network_mode: host
+    restart: always
+
